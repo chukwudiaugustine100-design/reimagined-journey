@@ -127,8 +127,28 @@
     .lightbox-close{position:absolute;top:20px;right:25px;background:none;border:0;color:white;font-size:2rem;cursor:pointer}
     .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s,transform .65s}
     .reveal.visible{opacity:1;transform:translateY(0)}
-    @media(max-width:900px){.project-grid{grid-template-columns:repeat(2,1fr)}.design-grid{grid-template-columns:repeat(3,1fr)}.about-grid{gap:35px}.service-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:700px){.section{padding:76px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#0b1220;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links li a{display:block;padding:12px 0}.nav-cta{display:inline-block;margin-top:8px;text-align:center}.hero{min-height:720px}.hero h1{letter-spacing:-1.5px}.services-row{grid-template-columns:1fr}.service-mini{border-right:0;border-bottom:1px solid var(--line);padding:18px 5%}.service-mini:last-child{border-bottom:0}.about-grid,.skills-wrap,.contact-box{grid-template-columns:1fr}.about-photo img{height:350px}.photo-label{right:10px}.service-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.design-grid{grid-template-columns:repeat(2,1fr);gap:10px}.design-item,.design-item img{min-height:190px}.contact-box{gap:25px}.footer-row{justify-content:center;text-align:center}.whatsapp-float{right:12px;bottom:12px;padding:11px 14px;font-size:.86rem}}
+
+    .project-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+    .project-meta span{font-size:.7rem;color:#c7d2e2;border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:4px 8px}
+    .project-approach,.design-services,.design-process{margin-top:48px;padding:28px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:14px}
+    .project-approach h3,.design-services h3,.design-process h3{font:700 1.3rem 'Manrope',sans-serif;margin-bottom:20px}
+    .approach-grid,.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .approach-grid>div{padding:8px}
+    .approach-grid i{display:block;color:var(--orange);font-size:1.35rem;margin-bottom:12px}
+    .approach-grid strong,.process-steps strong{display:block;font:700 .95rem 'Manrope',sans-serif;margin-bottom:7px}
+    .approach-grid p,.design-services>p,.process-steps p{font-size:.84rem;color:var(--muted)}
+    .design-item{display:flex;text-align:left}
+    .design-caption{display:flex;flex-direction:column;gap:3px;width:100%}
+    .design-caption strong{font-size:.9rem}
+    .design-caption small{font-size:.75rem;color:#d1d8e3;font-weight:500}
+    .design-service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 24px;margin-top:20px}
+    .design-service-list span{color:#dbe3ef;font-size:.9rem}
+    .design-service-list i{color:var(--orange);margin-right:8px}
+    .process-steps>div{border-left:2px solid var(--orange);padding:3px 0 3px 15px}
+    .process-steps b{display:block;color:var(--orange);font:800 .8rem 'Manrope',sans-serif;margin-bottom:8px}
+    .design-item:focus-visible,.filter-btn:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+    @media(max-width:900px){.project-grid{grid-template-columns:repeat(2,1fr)}.design-grid{grid-template-columns:repeat(3,1fr)}.approach-grid,.process-steps{grid-template-columns:repeat(2,1fr)}.about-grid{gap:35px}.service-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:700px){.section{padding:76px 0}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:#0b1220;padding:20px 5%;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links li a{display:block;padding:12px 0}.nav-cta{display:inline-block;margin-top:8px;text-align:center}.hero{min-height:720px}.hero h1{letter-spacing:-1.5px}.services-row{grid-template-columns:1fr}.service-mini{border-right:0;border-bottom:1px solid var(--line);padding:18px 5%}.service-mini:last-child{border-bottom:0}.about-grid,.skills-wrap,.contact-box{grid-template-columns:1fr}.about-photo img{height:350px}.photo-label{right:10px}.service-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:1fr}.design-grid{grid-template-columns:repeat(2,1fr);gap:10px}.approach-grid,.process-steps{grid-template-columns:1fr 1fr}.design-service-list{grid-template-columns:1fr}.design-item,.design-item img{min-height:190px}.contact-box{gap:25px}.footer-row{justify-content:center;text-align:center}.whatsapp-float{right:12px;bottom:12px;padding:11px 14px;font-size:.86rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
@@ -195,43 +215,88 @@
 
   <section class="section work-section" id="projects">
     <div class="container">
-      <div class="section-heading reveal"><span class="eyebrow">Selected work</span><h2>Websites & <span class="accent">web projects</span></h2><p>A selection of website and digital work. Open a project to view its available details.</p></div>
-      <div class="filters" aria-label="Filter web projects">
-        <button class="filter-btn active" type="button" data-project-filter="all">All Projects</button>
-        <button class="filter-btn" type="button" data-project-filter="website">Websites</button>
-        <button class="filter-btn" type="button" data-project-filter="ecommerce">E-commerce</button>
-        <button class="filter-btn" type="button" data-project-filter="webapp">Web Applications</button>
+      <div class="section-heading reveal"><span class="eyebrow">Web development portfolio</span><h2>Websites & <span class="accent">web projects</span></h2><p>Explore selected website and interface samples. Each project explains its purpose, category and the skills demonstrated.</p></div>
+      <div class="filters" aria-label="Filter website projects">
+        <button class="filter-btn active" type="button" data-project-filter="all" aria-pressed="true">All Projects</button>
+        <button class="filter-btn" type="button" data-project-filter="business" aria-pressed="false">Business Websites</button>
+        <button class="filter-btn" type="button" data-project-filter="ecommerce" aria-pressed="false">E-commerce</button>
+        <button class="filter-btn" type="button" data-project-filter="media" aria-pressed="false">Media & Content</button>
+        <button class="filter-btn" type="button" data-project-filter="interface" aria-pressed="false">Web Interfaces</button>
       </div>
       <div class="project-grid" id="projectGrid">
-        <article class="project-card reveal" data-project-category="website"><div class="project-image"><img src="images/157984.png" alt="Tehillah Gospel Music website preview" loading="lazy"></div><div class="project-info"><span class="project-type">Website</span><h3>Tehillah Gospel Music</h3><p>A music-focused website concept for presenting gospel music and content.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
-        <article class="project-card reveal" data-project-category="ecommerce"><div class="project-image"><img src="images/157986.jpg" alt="Fashion store website preview" loading="lazy"></div><div class="project-info"><span class="project-type">E-commerce</span><h3>Fashion Store</h3><p>A fashion storefront concept with product presentation and a simple order journey.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
-        <article class="project-card reveal" data-project-category="website"><div class="project-image"><img src="images/158006.jpg" alt="Food business website preview" loading="lazy"></div><div class="project-info"><span class="project-type">Business Website</span><h3>Food Business</h3><p>A food business presentation with menu imagery and a customer enquiry path.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
-        <article class="project-card reveal" data-project-category="ecommerce"><div class="project-image"><img src="images/e-commerce.png" alt="E-commerce project preview" loading="lazy"></div><div class="project-info"><span class="project-type">E-commerce</span><h3>Online Store Interface</h3><p>A visual showcase of an online shopping interface and product presentation.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
-        <article class="project-card reveal" data-project-category="website"><div class="project-image"><img src="images/hosting1.jpg" alt="Website hosting and web project preview" loading="lazy"></div><div class="project-info"><span class="project-type">Web Project</span><h3>Website & Hosting</h3><p>A web project visual from my development and website setup work.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
-        <article class="project-card reveal" data-project-category="webapp"><div class="project-image"><img src="images/slide-2.png" alt="Web application interface preview" loading="lazy"></div><div class="project-info"><span class="project-type">Web Application</span><h3>Web Interface Concept</h3><p>A user-interface showcase illustrating layout and digital product presentation.</p><span class="project-link">Project showcase <i class="fa-solid fa-arrow-right"></i></span></div></article>
+        <article class="project-card reveal" data-project-category="media">
+          <div class="project-image"><img src="images/157984.png" alt="Gospel music website visual" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">Media & content website</span><h3>Gospel Music Website</h3><p>A content-led website direction for presenting gospel music, artists and music-related updates in one organised place.</p><div class="project-meta"><span>Content presentation</span><span>Responsive layout</span><span>Media discovery</span></div><a class="project-link" href="#contact">Discuss a similar website <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="project-card reveal" data-project-category="ecommerce">
+          <div class="project-image"><img src="images/157986.jpg" alt="Fashion e-commerce website visual" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">E-commerce website</span><h3>Fashion Store</h3><p>An online fashion-store presentation focused on displaying products clearly and helping customers explore a collection.</p><div class="project-meta"><span>Product catalogue</span><span>Shopping experience</span><span>Mobile-friendly design</span></div><a class="project-link" href="#contact">Discuss an online store <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="project-card reveal" data-project-category="business">
+          <div class="project-image"><img src="images/158006.jpg" alt="Food business website visual" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">Business website</span><h3>Food Business Website</h3><p>A business website direction for introducing a food brand, presenting its offerings and making enquiries easier.</p><div class="project-meta"><span>Business information</span><span>Service presentation</span><span>Contact pathway</span></div><a class="project-link" href="#contact">Discuss a business website <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="project-card reveal" data-project-category="ecommerce">
+          <div class="project-image"><img src="images/e-commerce.png" alt="Online store interface sample" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">Online store interface</span><h3>E-commerce Interface</h3><p>A storefront interface sample showing how products and shopping content can be arranged for a straightforward browsing experience.</p><div class="project-meta"><span>Product display</span><span>Store layout</span><span>User experience</span></div><a class="project-link" href="#contact">Build an online store <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="project-card reveal" data-project-category="business">
+          <div class="project-image"><img src="images/hosting1.jpg" alt="Website and hosting project visual" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">Website setup</span><h3>Website & Hosting</h3><p>A web-presence and hosting-related sample representing the practical side of getting a website ready to be accessed online.</p><div class="project-meta"><span>Website setup</span><span>Deployment basics</span><span>Web presence</span></div><a class="project-link" href="#contact">Get help with your website <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
+        <article class="project-card reveal" data-project-category="interface">
+          <div class="project-image"><img src="images/slide-2.png" alt="Web interface and layout sample" loading="lazy"></div>
+          <div class="project-info"><span class="project-type">Web interface</span><h3>Web Interface Design</h3><p>A user-interface sample highlighting page structure, visual hierarchy and the arrangement of information for web users.</p><div class="project-meta"><span>Interface layout</span><span>Visual hierarchy</span><span>Responsive thinking</span></div><a class="project-link" href="#contact">Discuss a web application <i class="fa-solid fa-arrow-right"></i></a></div>
+        </article>
       </div>
-      <p style="color:#8290a5;text-align:center;font-size:.82rem;margin-top:24px">Project descriptions are kept general where a public demo link is not available. Add live links when each project is ready to share.</p>
+      <div class="project-approach reveal">
+        <h3>What I focus on when building a website</h3>
+        <div class="approach-grid">
+          <div><i class="fa-solid fa-compass"></i><strong>Understand the goal</strong><p>Clarify the audience, purpose and essential features before building.</p></div>
+          <div><i class="fa-solid fa-layer-group"></i><strong>Plan the structure</strong><p>Organise pages and content so visitors can find what they need.</p></div>
+          <div><i class="fa-solid fa-mobile-screen-button"></i><strong>Build responsively</strong><p>Make the layout usable across desktop, tablet and mobile screens.</p></div>
+          <div><i class="fa-solid fa-vial"></i><strong>Test and refine</strong><p>Check navigation, readability, links and key interactions before launch.</p></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="section design-section" id="designs">
     <div class="container">
-      <div class="section-heading reveal"><span class="eyebrow">Creative portfolio</span><h2>Graphic design <span class="accent">showcase</span></h2><p>A selection of visual design work, including promotional artwork, event flyers and brand-related graphics. Select an image to view it larger.</p></div>
-      <div class="filters" aria-label="Filter graphic design work">
-        <button class="filter-btn active" type="button" data-design-filter="all">All Designs</button>
-        <button class="filter-btn" type="button" data-design-filter="flyer">Flyers & Posters</button>
-        <button class="filter-btn" type="button" data-design-filter="branding">Branding</button>
-        <button class="filter-btn" type="button" data-design-filter="promotion">Promotional</button>
+      <div class="section-heading reveal"><span class="eyebrow">Visual communication portfolio</span><h2>Graphic design <span class="accent">showcase</span></h2><p>A curated look at visual design samples across event graphics, promotional artwork and brand-related visuals. Use the filters to explore each category, then select a design to view it in detail.</p></div>
+      <div class="filters" aria-label="Filter graphic design projects">
+        <button class="filter-btn active" type="button" data-design-filter="all" aria-pressed="true">All Designs</button>
+        <button class="filter-btn" type="button" data-design-filter="flyer" aria-pressed="false">Flyers & Posters</button>
+        <button class="filter-btn" type="button" data-design-filter="branding" aria-pressed="false">Branding & Identity</button>
+        <button class="filter-btn" type="button" data-design-filter="marketing" aria-pressed="false">Marketing & Social Media</button>
       </div>
       <div class="design-grid">
-        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/birthday.jpg" aria-label="View birthday flyer design"><img src="images/birthday.jpg" alt="Birthday flyer design" loading="lazy"><span class="design-caption">Birthday Flyer</span></button>
-        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/flyer.jpg" aria-label="View event flyer design"><img src="images/flyer.jpg" alt="Event flyer design" loading="lazy"><span class="design-caption">Event Flyer</span></button>
-        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/flyer 3.jpg" aria-label="View promotional flyer design"><img src="images/flyer 3.jpg" alt="Promotional flyer design" loading="lazy"><span class="design-caption">Promotional Flyer</span></button>
-        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/HOPE IN CHRIST CHURCH FLYER.png" aria-label="View church flyer design"><img src="images/HOPE IN CHRIST CHURCH FLYER.png" alt="Church event flyer design" loading="lazy"><span class="design-caption">Church Flyer</span></button>
-        <button class="design-item reveal" type="button" data-design-category="branding" data-full-image="images/1760712972866.png" aria-label="View brand graphic"><img src="images/1760712972866.png" alt="Brand graphic design" loading="lazy"><span class="design-caption">Brand Graphic</span></button>
-        <button class="design-item reveal" type="button" data-design-category="branding" data-full-image="images/portfolio image.jpg" aria-label="View portfolio graphic"><img src="images/portfolio image.jpg" alt="Portfolio graphic design" loading="lazy"><span class="design-caption">Portfolio Visual</span></button>
-        <button class="design-item reveal" type="button" data-design-category="promotion" data-full-image="images/e-commerce12.png" aria-label="View e-commerce promotional design"><img src="images/e-commerce12.png" alt="E-commerce promotional visual" loading="lazy"><span class="design-caption">E-commerce Promotion</span></button>
-        <button class="design-item reveal" type="button" data-design-category="promotion" data-full-image="images/work11.jpg" aria-label="View promotional design"><img src="images/work11.jpg" alt="Promotional design sample" loading="lazy"><span class="design-caption">Creative Artwork</span></button>
+        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/birthday.jpg" aria-label="Open birthday flyer design"><img src="images/birthday.jpg" alt="Birthday celebration flyer artwork" loading="lazy"><span class="design-caption"><strong>Birthday & Celebration</strong><small>Flyer design</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/flyer.jpg" aria-label="Open event flyer design"><img src="images/flyer.jpg" alt="Event flyer artwork" loading="lazy"><span class="design-caption"><strong>Event Promotion</strong><small>Event flyer</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/flyer 3.jpg" aria-label="Open promotional flyer design"><img src="images/flyer 3.jpg" alt="Promotional flyer artwork" loading="lazy"><span class="design-caption"><strong>Promotional Artwork</strong><small>Flyer design</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="flyer" data-full-image="images/HOPE IN CHRIST CHURCH FLYER.png" aria-label="Open church event flyer design"><img src="images/HOPE IN CHRIST CHURCH FLYER.png" alt="Church programme flyer artwork" loading="lazy"><span class="design-caption"><strong>Church & Programme</strong><small>Event communication</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="branding" data-full-image="images/1760712972866.png" aria-label="Open brand identity artwork"><img src="images/1760712972866.png" alt="Brand identity visual sample" loading="lazy"><span class="design-caption"><strong>Brand Visual</strong><small>Identity design sample</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="branding" data-full-image="images/portfolio image.jpg" aria-label="Open portfolio brand artwork"><img src="images/portfolio image.jpg" alt="Portfolio and personal brand visual" loading="lazy"><span class="design-caption"><strong>Personal Brand Visual</strong><small>Portfolio artwork</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="marketing" data-full-image="images/e-commerce12.png" aria-label="Open e-commerce marketing artwork"><img src="images/e-commerce12.png" alt="E-commerce marketing design sample" loading="lazy"><span class="design-caption"><strong>Product Marketing</strong><small>Commercial graphic</small></span></button>
+        <button class="design-item reveal" type="button" data-design-category="marketing" data-full-image="images/work11.jpg" aria-label="Open social media promotional artwork"><img src="images/work11.jpg" alt="Promotional graphic design sample" loading="lazy"><span class="design-caption"><strong>Promotional Graphic</strong><small>Marketing visual</small></span></button>
+      </div>
+      <div class="design-services reveal">
+        <h3>Graphic design services</h3><p>These are the types of design projects clients can enquire about:</p>
+        <div class="design-service-list">
+          <span><i class="fa-solid fa-check"></i> Logo design & brand identity</span><span><i class="fa-solid fa-check"></i> Business cards & stationery</span>
+          <span><i class="fa-solid fa-check"></i> Event flyers & posters</span><span><i class="fa-solid fa-check"></i> Church programme designs</span>
+          <span><i class="fa-solid fa-check"></i> Social media graphics</span><span><i class="fa-solid fa-check"></i> Product & business adverts</span>
+          <span><i class="fa-solid fa-check"></i> Banners & promotional materials</span><span><i class="fa-solid fa-check"></i> Menus, invitations & announcements</span>
+        </div>
+      </div>
+      <div class="design-process reveal">
+        <h3>My design process</h3>
+        <div class="process-steps">
+          <div><b>01</b><strong>Brief</strong><p>Understand the message, audience, size and purpose.</p></div>
+          <div><b>02</b><strong>Concept</strong><p>Choose the layout, colours, typography and visual direction.</p></div>
+          <div><b>03</b><strong>Design</strong><p>Create and refine the artwork with attention to clarity and balance.</p></div>
+          <div><b>04</b><strong>Delivery</strong><p>Prepare the approved design for its intended digital or print use.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -298,29 +363,30 @@
     });
   });
 
-  const projectButtons = document.querySelectorAll('[data-project-filter]');
-  const projectCards = document.querySelectorAll('[data-project-category]');
-  projectButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      const filter = button.dataset.projectFilter;
-      projectButtons.forEach(function (item) { item.classList.toggle('active', item === button); });
-      projectCards.forEach(function (card) {
-        card.classList.toggle('is-hidden', filter !== 'all' && card.dataset.projectCategory !== filter);
+  function setupPortfolioFilter(buttonSelector, itemSelector, filterKey, categoryKey) {
+    const buttons = document.querySelectorAll(buttonSelector);
+    const items = document.querySelectorAll(itemSelector);
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        const filter = button.dataset[filterKey];
+        buttons.forEach(function (item) {
+          const active = item === button;
+          item.classList.toggle('active', active);
+          item.setAttribute('aria-pressed', String(active));
+        });
+        items.forEach(function (item) {
+          const visible = filter === 'all' || item.dataset[categoryKey] === filter;
+          if (item.classList.contains('project-card')) {
+            item.classList.toggle('is-hidden', !visible);
+          } else {
+            item.hidden = !visible;
+          }
+        });
       });
     });
-  });
-
-  const designButtons = document.querySelectorAll('[data-design-filter]');
-  const designItems = document.querySelectorAll('[data-design-category]');
-  designButtons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      const filter = button.dataset.designFilter;
-      designButtons.forEach(function (item) { item.classList.toggle('active', item === button); });
-      designItems.forEach(function (item) {
-        item.style.display = filter === 'all' || item.dataset.designCategory === filter ? '' : 'none';
-      });
-    });
-  });
+  }
+  setupPortfolioFilter('[data-project-filter]', '[data-project-category]', 'projectFilter', 'projectCategory');
+  setupPortfolioFilter('[data-design-filter]', '[data-design-category]', 'designFilter', 'designCategory');
 
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightboxImage');
